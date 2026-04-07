@@ -1,0 +1,339 @@
+/* Rhythm — zh-Hans Localizable.strings */
+
+/* App */
+"app.name" = "Rhythm 生理节律";
+"app.tagline" = "你的生物学私人助理";
+"app.subtitle" = "将生理周期与认知表现深度融合，为精英职场女性提供精准的状态预测与干预建议。";
+
+/* Phases */
+"phase.menstrual" = "经期";
+"phase.follicular" = "卵泡期";
+"phase.ovulatory" = "排卵期";
+"phase.luteal" = "黄体期";
+"phase.premenstrual" = "经前期";
+
+/* Navigation */
+"nav.today" = "今日";
+"nav.cycle" = "周期";
+"nav.calendar" = "日历";
+"nav.quiet" = "降噪";
+"nav.more" = "更多";
+
+/* Home */
+"home.greeting.morning" = "早安";
+"home.greeting.afternoon" = "下午好";
+"home.greeting.evening" = "晚安";
+"home.checkin" = "打卡";
+"home.checked" = "已打卡";
+"home.energy" = "能量";
+"home.current_phase" = "当前阶段";
+"home.today_actions" = "今日行动";
+"home.vitals" = "生物指标";
+"home.hrv" = "HRV";
+"home.temp_delta" = "体温偏差";
+"home.resting_hr" = "静息心率";
+
+/* Cycle */
+"cycle.title" = "周期追踪";
+"cycle.day" = "周期日";
+"cycle.phase" = "阶段";
+"cycle.score" = "评分";
+"cycle.moon_phase" = "月相";
+"cycle.temp_chart" = "腕部体温偏差";
+"cycle.nav_title" = "周期日导航";
+
+/* Calendar */
+"calendar.title" = "智能日历";
+"calendar.tab.calendar" = "日历";
+"calendar.tab.windows" = "最佳窗口";
+"calendar.tab.history" = "历史回顾";
+"calendar.add_event" = "添加活动";
+"calendar.event_type" = "活动类型";
+"calendar.best_days" = "本月最佳日期";
+"calendar.manage_types" = "管理类型";
+"calendar.add_type" = "新建类型";
+"calendar.type_name" = "类型名称";
+"calendar.confirm_add" = "确认添加";
+"calendar.cancel" = "取消";
+
+/* Event Types */
+"eventtype.negotiation" = "谈判";
+"eventtype.presentation" = "演讲";
+"eventtype.meeting" = "会议";
+"eventtype.focus" = "深度专注";
+"eventtype.rest" = "休息";
+
+/* Cognitive */
+"cognitive.title" = "认知表现";
+"cognitive.radar" = "五维认知雷达";
+"cognitive.forecast" = "7 日前瞻";
+"cognitive.verbal" = "语言表达";
+"cognitive.decision" = "决策力";
+"cognitive.creativity" = "创意思维";
+"cognitive.focus" = "专注力";
+"cognitive.emotional" = "情绪稳定";
+"cognitive.overall" = "综合评分";
+
+/* Movement */
+"movement.title" = "运动建议";
+"movement.intensity" = "强度";
+"movement.duration" = "时长";
+"movement.primary" = "主推运动";
+"movement.alternatives" = "备选";
+"movement.note" = "注意事项";
+"movement.ovulatory.primary" = "力量训练";
+"movement.ovulatory.alt1" = "HIIT";
+"movement.ovulatory.alt2" = "团课";
+"movement.ovulatory.note" = "雌激素峰值期，适合突破个人记录";
+"movement.follicular.primary" = "跑步 / 骑行";
+"movement.follicular.alt1" = "游泳";
+"movement.follicular.alt2" = "HIIT";
+"movement.follicular.note" = "能量上升期，可尝试新运动形式";
+"movement.luteal_early.primary" = "普拉提";
+"movement.luteal_late.primary" = "阴瑜伽 / 散步";
+"movement.luteal.alt1" = "拉伸";
+"movement.luteal.alt2" = "轻量力量训练";
+"movement.luteal.note" = "减速慢行，避免高强度间歇训练";
+"movement.menstrual.primary" = "阴瑜伽";
+"movement.menstrual.alt1" = "轻度拉伸";
+"movement.menstrual.alt2" = "散步";
+"movement.menstrual.note" = "倾听身体，休息也是最好的选择";
+
+/* Nutrition */
+"nutrition.title" = "营养建议";
+"nutrition.metabolic" = "代谢状态";
+"nutrition.key_nutrients" = "核心营养素";
+"nutrition.seed_syncing" = "种子循环";
+"nutrition.avoid" = "建议避免";
+"nutrition.ovulatory.metabolic" = "代谢正常，抗炎优先";
+"nutrition.ovulatory.n1" = "Omega-3";
+"nutrition.ovulatory.n2" = "抗炎食物";
+"nutrition.ovulatory.n3" = "锌";
+"nutrition.follicular.metabolic" = "代谢正常，蛋白质优先";
+"nutrition.follicular.n1" = "优质蛋白";
+"nutrition.follicular.n2" = "铁";
+"nutrition.follicular.n3" = "B 族维生素";
+"nutrition.luteal.metabolic" = "基础代谢 +100–300 kcal，镁需求增加";
+"nutrition.luteal.n1" = "镁";
+"nutrition.luteal.n2" = "复合碳水";
+"nutrition.luteal.n3" = "色氨酸";
+"nutrition.menstrual.metabolic" = "代谢略降，暖性食物优先";
+"nutrition.menstrual.n1" = "铁";
+"nutrition.menstrual.n2" = "镁";
+"nutrition.menstrual.n3" = "暖性食物";
+"nutrition.seed.flax_pumpkin" = "亚麻籽 + 南瓜籽";
+"nutrition.seed.sesame_sunflower" = "芝麻 + 葵花籽";
+"nutrition.avoid.processed" = "加工食品";
+"nutrition.avoid.sugar" = "精制糖";
+"nutrition.avoid.caffeine" = "咖啡因";
+"nutrition.avoid.alcohol" = "酒精";
+"nutrition.avoid.cold_food" = "生冷食物";
+
+/* Quiet */
+"quiet.title" = "降噪模式";
+"quiet.risk.low" = "低风险";
+"quiet.risk.medium" = "中风险";
+"quiet.risk.high" = "高风险";
+"quiet.trigger" = "检测到压力信号";
+"quiet.hrv_trend" = "HRV 趋势";
+"quiet.activate" = "开启降噪模式";
+"quiet.breathing" = "开始呼吸训练";
+"quiet.later" = "稍后";
+"quiet.activated" = "降噪模式已激活";
+"quiet.protect_desc" = "专注保护已开启 1 小时";
+
+/* Breathing */
+"breathing.title" = "4-7-8 呼吸训练";
+"breathing.inhale" = "吸气";
+"breathing.hold" = "屏息";
+"breathing.exhale" = "呼气";
+"breathing.ready" = "准备";
+"breathing.done" = "完成";
+"breathing.start" = "开始";
+"breathing.again" = "再来一次";
+"breathing.complete_desc" = "神经调节完成 · HRV 正在恢复";
+"breathing.crown_hint" = "转动数码表冠调整数值";
+"breathing.round" = "轮";
+
+/* Settings */
+"settings.title" = "周期校准";
+"settings.cycle_length" = "周期长度";
+"settings.menstrual_days" = "经期天数";
+"settings.follicular_days" = "卵泡期天数";
+"settings.ovulatory_days" = "排卵期天数";
+"settings.data_source" = "数据来源";
+"settings.hrv_enabled" = "HRV 整合";
+"settings.temp_enabled" = "体温整合";
+"settings.save" = "保存";
+"settings.saved" = "已保存";
+"settings.preset.standard" = "标准周期";
+"settings.preset.short" = "短周期";
+"settings.preset.long" = "长周期";
+"settings.preset.custom" = "自定义";
+
+/* Data Source */
+"datasource.apple_health" = "Apple Health";
+"datasource.health_connect" = "Health Connect";
+"datasource.manual" = "手动输入";
+
+/* Subscription */
+"subscription.title" = "订阅 Pro";
+"subscription.free" = "免费版";
+"subscription.monthly" = "月付 Pro";
+"subscription.annual" = "年付 Pro";
+"subscription.monthly_price" = "¥68 / 月";
+"subscription.annual_price" = "¥398 / 年";
+"subscription.trial" = "7 天免费试用";
+"subscription.save_percent" = "节省 51%";
+"subscription.current_plan" = "当前套餐";
+"subscription.upgrade" = "升级 Pro";
+"subscription.manage" = "管理订阅";
+"subscription.pro_badge" = "Pro";
+
+/* Work Types */
+"worktype.executive" = "高管 / CEO";
+"worktype.lawyer" = "律师";
+"worktype.consultant" = "顾问";
+"worktype.investor" = "投资人";
+"worktype.entrepreneur" = "创业者";
+"worktype.creative" = "创意工作者";
+"worktype.medical" = "医疗从业者";
+"worktype.tech" = "技术工程师";
+"worktype.sales" = "销售 / BD";
+"worktype.other" = "其他";
+
+/* Exercise Frequency */
+"exercise.frequency.rarely" = "很少运动";
+"exercise.frequency.light" = "轻度（每周 1–2 次）";
+"exercise.frequency.moderate" = "中度（每周 3–4 次）";
+"exercise.frequency.frequent" = "频繁（每周 5+ 次）";
+
+/* Priority */
+"priority.high" = "高";
+"priority.medium" = "中";
+"priority.low" = "低";
+
+/* Time */
+"time.morning" = "上午";
+"time.afternoon" = "下午";
+"time.evening" = "傍晚";
+"time.allday" = "全天";
+
+/* Symptoms */
+"symptom.brainFog" = "脑雾";
+"symptom.fatigue" = "疲劳";
+"symptom.anxiety" = "焦虑";
+"symptom.focused" = "专注";
+"symptom.energized" = "精力充沛";
+"symptom.moodGood" = "情绪佳";
+
+/* Watch Summary */
+"watch.summary.ovulatory" = "语言表达巅峰。适合进行关键谈判或演讲。";
+"watch.summary.follicular" = "创意与专注双升。把握深度工作窗口。";
+"watch.summary.luteal_high" = "稳定输出期。专注执行已规划任务。";
+"watch.summary.luteal_low" = "能量趋降。减少高压决策，优先休息。";
+"watch.summary.menstrual" = "向内修复期。轻柔运动，补充铁与镁。";
+"watch.summary.hrv_low" = "HRV 偏低 · 建议启动降噪模式。";
+
+/* Actions */
+"action.ovulatory.1" = "安排重要谈判或演讲，语言说服力处于峰值";
+"action.ovulatory.2" = "进行战略决策会议，认知清晰度最高";
+"action.ovulatory.3" = "力量训练或高强度运动，雌激素支持肌肉合成";
+"action.follicular.1" = "启动新项目或创意头脑风暴，发散思维活跃";
+"action.follicular.2" = "规划下一周期的重要日程与目标";
+"action.follicular.3" = "尝试新的运动形式，身体恢复力强";
+"action.luteal_early.1" = "专注执行已规划的任务，避免新的重大决策";
+"action.luteal_early.2" = "整理文件与流程，细节处理能力较强";
+"action.luteal_early.3" = "普拉提或中等强度运动，维持状态";
+"action.luteal_late.1" = "减少高压社交与谈判，优先完成低认知负荷任务";
+"action.luteal_late.2" = "补充镁与复合碳水，稳定情绪基线";
+"action.luteal_late.3" = "阴瑜伽或散步，激活副交感神经";
+"action.menstrual.1" = "轻柔工作安排，避免重大决策与高压演讲";
+"action.menstrual.2" = "补充铁质食物，如红肉、菠菜、豆类";
+"action.menstrual.3" = "阴瑜伽或热水浴，缓解不适";
+"action.hrv_low" = "HRV 骤降，建议减少高压任务并启动呼吸训练";
+
+/* Onboarding */
+"onboarding.welcome.title" = "你的生物学\n私人助理";
+"onboarding.welcome.subtitle" = "将生理周期与认知表现深度融合，为精英职场女性提供精准的状态预测与干预建议。";
+"onboarding.source.title" = "选择数据来源";
+"onboarding.source.subtitle" = "接入健康平台可将预测精度提升至 90%+";
+"onboarding.cycle.title" = "设置周期参数";
+"onboarding.profile.title" = "建立个人画像";
+"onboarding.auth.title" = "数据授权";
+"onboarding.complete.title" = "设置完成";
+"onboarding.next" = "下一步";
+"onboarding.skip" = "跳过";
+"onboarding.start" = "开始使用";
+"onboarding.accuracy" = "预测精度";
+"onboarding.authorize" = "授权";
+"onboarding.authorized" = "已授权";
+"onboarding.authorizing" = "授权中…";
+"onboarding.setup" = "设置";
+
+/* Watch Face */
+"watch.face.unlock" = "点击解锁查看详情";
+"watch.face.energy" = "能量";
+"watch.face.full_moon" = "满月";
+
+/* Smart Stack */
+"watch.stack.title" = "SMART STACK";
+"watch.stack.movement" = "运动";
+"watch.stack.nutrition" = "营养";
+"watch.stack.unlock_pro" = "解锁 Watch 深度集成";
+"watch.stack.unlock_desc" = "升级 Pro，体温 · HRV · 运动 · 营养实时同步至手表，认知预测精度提升至 90%+。";
+"watch.stack.go_upgrade" = "前往手机端升级 Pro →";
+
+/* Check-In */
+"checkin.title" = "晨间打卡";
+"checkin.sleep" = "睡眠恢复感";
+"checkin.sleep.low" = "极差";
+"checkin.sleep.high" = "极好";
+"checkin.clarity" = "脑力清晰度";
+"checkin.clarity.low" = "脑雾";
+"checkin.clarity.high" = "敏锐";
+"checkin.mood" = "情绪底色";
+"checkin.mood.low" = "焦虑";
+"checkin.mood.high" = "平静";
+"checkin.next" = "下一项";
+"checkin.done" = "完成";
+"checkin.complete" = "记录完成";
+"checkin.complete_desc" = "今日状态已更新，认知预测已校准";
+"checkin.redo" = "重新记录";
+"checkin.crown_hint" = "转动数码表冠调整数值";
+
+/* Ultra */
+"ultra.title" = "标记经感异常";
+"ultra.desc" = "长按 Action Button 记录今日异常状态（如严重痛经、极度疲劳）。系统将自动调低本周运动强度目标。";
+"ultra.simulate" = "模拟长按标记";
+"ultra.marked" = "已记录异常状态";
+"ultra.marked_desc" = "本周运动目标与高强度日程建议已自动调低。请安心休息。";
+"ultra.adjust.movement" = "今日运动目标：已调低至轻度";
+"ultra.adjust.meeting" = "高强度会议提醒：已暂停";
+"ultra.adjust.recovery" = "修复模式：已激活";
+"ultra.back" = "返回";
+
+/* General */
+"general.day" = "天";
+"general.minutes" = "分钟";
+"general.cancel" = "取消";
+"general.save" = "保存";
+"general.confirm" = "确认";
+"general.back" = "返回";
+"general.pro_only" = "Pro 专属";
+"general.free" = "免费";
+"general.days" = "天";
+"general.cycle_day" = "周期第 %d 天";
+
+// --- Auto-patched new keys ---
+"watch.ultra.title" = "Ultra 标记";
+"watch.ultra.alert" = "HRV 警报";
+"watch.ultra.marked" = "已标记并发送";
+"watch.ultra.mark" = "标记异常";
+"watch.ultra.sending" = "发送中…";
+"watch.ultra.sent" = "已通知 iPhone";
+"watch.ultra.reset" = "重置";
+"breathing.complete" = "完成";
+"onboarding.last_period" = "上次经期开始日";
+"onboarding.manual_mode" = "已选择手动模式";
+"onboarding.skip_auth" = "暂时跳过";
