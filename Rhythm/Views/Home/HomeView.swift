@@ -134,10 +134,82 @@ struct VitalsRowView: View {
     var body: some View {
         HStack(spacing: 12) {
             VitalCard(title: lm.string("home.hrv"), value: "\(Int(state.hrv))", unit: "ms", icon: "waveform.path.ecg", color: .cyan)
-            VitalCard(title: lm.string("home.temp_delta"), value: String(format: "%+.1f", state.tempDelta), unit: "°C", icon: "thermometer", color: .orange)
+            TempDeltaCard(state: state)
             VitalCard(title: lm.string("home.resting_hr"), value: "\(Int(state.restingHR))", unit: "bpm", icon: "heart.fill", color: .red)
         }
         .padding(.horizontal)
+    }
+}
+
+// MARK: - Temperature Delta Card (支持校准中状态)
+
+struct TempDeltaCard: View {
+    @EnvironmentObject var lm: LocalizationManager
+    let state: DailyState
+    @State private var showCalibrationTip = false
+
+    private var isCalibrating: Bool {
+        state.wristTempDaysAvailable < 7
+    }
+    private var daysCollected: Int {
+        max(0, min(7, state.wristTempDaysAvailable))
+    }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 4) {
+                Image(systemName: "thermometer")
+                    .font(.system(size: 18))
+                    .foregroundColor(isCalibrating ? .orange.opacity(0.5) : .orange)
+                if isCalibrating {
+                    Button(action: { showCalibrationTip = true }) {
+                        Image(systemName: "info.circle.fill")
+                            .font(.system(size: 11))
+                            .foregroundColor(.orange.opacity(0.7))
+                    }
+                }
+            }
+
+            if isCalibrating {
+                Text(lm.string("home.temp_calibrating"))
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(.orange.opacity(0.9))
+
+                // 进度条：7 格小方块
+                HStack(spacing: 2) {
+                    ForEach(0..<7, id: \.self) { i in
+                        RoundedRectangle(cornerRadius: 1.5)
+                            .fill(i < daysCollected ? Color.orange : Color.white.opacity(0.15))
+                            .frame(width: 7, height: 4)
+                    }
+                }
+
+                Text("\(daysCollected)/7 \(lm.string("home.temp_days"))")
+                    .font(.system(size: 9))
+                    .foregroundColor(.gray)
+            } else {
+                Text(String(format: "%+.1f", state.tempDelta))
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundColor(.white)
+                Text("°C")
+                    .font(.system(size: 10))
+                    .foregroundColor(.gray)
+            }
+
+            Text(lm.string("home.temp_delta"))
+                .font(.system(size: 10))
+                .foregroundColor(.gray)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 14)
+        .background(Color.white.opacity(0.07))
+        .cornerRadius(14)
+        .alert(lm.string("home.temp_calibrating"), isPresented: $showCalibrationTip) {
+            Button(lm.string("general.ok"), role: .cancel) {}
+        } message: {
+            Text(lm.string("home.temp_calibration_tip"))
+        }
     }
 }
 

@@ -115,14 +115,33 @@ struct WatchFaceView: View {
                         unit: "ms",
                         color: .cyan
                     )
-                    ComplicationBadge(
-                        icon: "thermometer",
-                        value: liveState.tempDelta != 0
-                            ? String(format: "%+.1f", liveState.tempDelta)
-                            : "--",
-                        unit: "°C",
-                        color: .orange
-                    )
+                    // 腕温卡片：天数不足 7 天时显示校准进度
+                    if liveState.wristTempDaysAvailable < 7 {
+                        VStack(spacing: 1) {
+                            Image(systemName: "thermometer")
+                                .font(.system(size: 9))
+                                .foregroundColor(.orange.opacity(0.5))
+                            Text("\(max(0, liveState.wristTempDaysAvailable))/7")
+                                .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                                .foregroundColor(.orange.opacity(0.8))
+                            Text("cal")
+                                .font(.system(size: 8))
+                                .foregroundColor(.gray)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 5)
+                        .background(Color.orange.opacity(0.08))
+                        .cornerRadius(8)
+                    } else {
+                        ComplicationBadge(
+                            icon: "thermometer",
+                            value: liveState.tempDelta != 0
+                                ? String(format: "%+.1f", liveState.tempDelta)
+                                : "--",
+                            unit: "°C",
+                            color: .orange
+                        )
+                    }
                 }
 
                 // Sync status

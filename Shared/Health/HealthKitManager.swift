@@ -39,6 +39,7 @@ public final class HealthKitManager: ObservableObject {
     @Published public private(set) var hrvBaseline: Double = 0        // 30-day average
     @Published public private(set) var latestRestingHR: Double = 0    // bpm
     @Published public private(set) var latestTempDelta: Double = 0    // °C deviation
+    @Published public private(set) var wristTempDaysAvailable: Int = 0  // 近 7 天有效腕温天数（< 7 则显示校准中）
     @Published public private(set) var latestSleepScore: Double = 0   // 0–100
     @Published public private(set) var lastFetchDate: Date?
     @Published public private(set) var fetchError: String?
@@ -70,16 +71,17 @@ public final class HealthKitManager: ObservableObject {
         async let hrv       = fetchLatestHRV()
         async let baseline  = fetchHRVBaseline()
         async let hr        = fetchLatestRestingHR()
-        async let temp      = fetchLatestTempDelta()
+        async let temp      = fetchLatestTempDeltaWithDays()
         async let sleep     = fetchLatestSleepScore()
 
         let (h, b, r, t, s) = await (hrv, baseline, hr, temp, sleep)
-        latestHRV       = h
-        hrvBaseline     = b
-        latestRestingHR = r
-        latestTempDelta = t
-        latestSleepScore = s
-        lastFetchDate   = Date()
+        latestHRV              = h
+        hrvBaseline            = b
+        latestRestingHR        = r
+        latestTempDelta        = t.delta
+        wristTempDaysAvailable = t.days
+        latestSleepScore       = s
+        lastFetchDate          = Date()
     }
 
     // MARK: - HRV (SDNN, last 24 h)
@@ -147,10 +149,12 @@ public final class HealthKitManager: ObservableObject {
 
     // MARK: - Wrist Temperature Delta (Apple Watch Series 8+ / Ultra)
 
-    private func fetchLatestTempDelta() async -> Double {
+    /// 返回 (delta, 有效天数) 元组。
+    /// 天数 < 7 时表示数据不足，应在 UI 上显示“校准中”提示。
+    private func fetchLatestTempDeltaWithDays() async -> (delta: Double, days: Int) {
         guard #available(iOS 16.0, watchOS 9.0, *),
               let type = HKQuantityType.quantityType(forIdentifier: .appleSleepingWristTemperature) else {
-            return 0
+            return (0, 0)
         }
         let end   = Date()
         let start = Calendar.current.date(byAdding: .day, value: -7, to: end)!
@@ -160,15 +164,16 @@ public final class HealthKitManager: ObservableObject {
         return await withCheckedContinuation { continuation in
             let query = HKSampleQuery(sampleType: type, predicate: predicate, limit: 7, sortDescriptors: [sort]) { _, samples, _ in
                 guard let samples = samples as? [HKQuantitySample], !samples.isEmpty else {
-                    continuation.resume(returning: 0)
+                    continuation.resume(returning: (0, 0))
                     return
                 }
-                // Latest value minus 7-day average = delta
-                let unit = HKUnit.degreeCelsius()
+                let unit   = HKUnit.degreeCelsius()
                 let values = samples.map { $0.quantity.doubleValue(for: unit) }
                 let latest  = values[0]
                 let average = values.reduce(0, +) / Double(values.count)
-                continuation.resume(returning: latest - average)
+                // 只有满 7 天时 delta 才有意义；天数不足时返回 (0, count) 供 UI 判断
+                let delta = values.count >= 7 ? (latest - average) : 0
+                continuation.resume(returning: (delta, values.count))
             }
             store.execute(query)
         }

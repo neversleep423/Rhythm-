@@ -273,3 +273,9 @@
 "onboarding.last_period" = "Last Period Start";
 "onboarding.manual_mode" = "Manual mode selected";
 "onboarding.skip_auth" = "Skip for now";
+
+// Wrist temperature calibration
+"home.temp_calibrating" = "Calibrating";
+"home.temp_days" = "days";
+"home.temp_calibration_tip" = "Wrist temperature deviation requires 7 consecutive nights of sleep data from Apple Watch. Keep wearing your Watch while sleeping — the deviation will appear automatically once calibration is complete.";
+"general.ok" = "OK";

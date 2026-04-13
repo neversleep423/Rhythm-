@@ -21,6 +21,7 @@ public final class WatchLiveState: ObservableObject {
     @Published public var hrvBaseline: Double = 0
     @Published public var energyScore: Int   = 0
     @Published public var tempDelta: Double  = 0
+    @Published public var wristTempDaysAvailable: Int = 0  // < 7 则显示校准中
     @Published public var restingHR: Double  = 0
     @Published public var sleepScore: Double = 0
     @Published public var watchSummary: String = ""
@@ -42,8 +43,9 @@ public final class WatchLiveState: ObservableObject {
         hrv           = payload[WCMessageKey.hrv]           as? Double ?? hrv
         hrvBaseline   = payload[WCMessageKey.hrvBaseline]   as? Double ?? hrvBaseline
         energyScore   = payload[WCMessageKey.energyScore]   as? Int    ?? energyScore
-        tempDelta     = payload[WCMessageKey.tempDelta]     as? Double ?? tempDelta
-        restingHR     = payload[WCMessageKey.restingHR]     as? Double ?? restingHR
+        tempDelta              = payload[WCMessageKey.tempDelta]     as? Double ?? tempDelta
+        wristTempDaysAvailable = payload["wristTempDays"]              as? Int    ?? wristTempDaysAvailable
+        restingHR              = payload[WCMessageKey.restingHR]     as? Double ?? restingHR
         sleepScore    = payload[WCMessageKey.sleepScore]    as? Double ?? sleepScore
         watchSummary  = payload[WCMessageKey.watchSummary]  as? String ?? watchSummary
         isPro         = payload[WCMessageKey.isPro]         as? Bool   ?? isPro
@@ -63,6 +65,7 @@ public final class WatchLiveState: ObservableObject {
             "hrvBaseline":  hrvBaseline,
             "energyScore":  energyScore,
             "tempDelta":    tempDelta,
+            "wristTempDays": wristTempDaysAvailable,
             "restingHR":    restingHR,
             "sleepScore":   sleepScore,
             "watchSummary": watchSummary,
@@ -79,8 +82,9 @@ public final class WatchLiveState: ObservableObject {
         hrv           = dict["hrv"]          as? Double ?? 0
         hrvBaseline   = dict["hrvBaseline"]  as? Double ?? 0
         energyScore   = dict["energyScore"]  as? Int    ?? 0
-        tempDelta     = dict["tempDelta"]    as? Double ?? 0
-        restingHR     = dict["restingHR"]    as? Double ?? 0
+        tempDelta              = dict["tempDelta"]    as? Double ?? 0
+        wristTempDaysAvailable = dict["wristTempDays"] as? Int    ?? 0
+        restingHR              = dict["restingHR"]    as? Double ?? 0
         sleepScore    = dict["sleepScore"]   as? Double ?? 0
         watchSummary  = dict["watchSummary"] as? String ?? ""
         isPro         = dict["isPro"]        as? Bool   ?? false

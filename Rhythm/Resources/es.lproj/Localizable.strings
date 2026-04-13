@@ -273,3 +273,9 @@
 "onboarding.last_period" = "Inicio del último período";
 "onboarding.manual_mode" = "Modo manual seleccionado";
 "onboarding.skip_auth" = "Omitir por ahora";
+
+// Wrist temperature calibration
+"home.temp_calibrating" = "Calibrando";
+"home.temp_days" = "días";
+"home.temp_calibration_tip" = "La desviación de temperatura de muñeca requiere 7 noches consecutivas de datos de sueño con el Apple Watch. Lleva el reloj cada noche — la desviación aparecerá automáticamente al completar la calibración.";
+"general.ok" = "OK";

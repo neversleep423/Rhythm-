@@ -273,3 +273,9 @@
 "onboarding.last_period" = "Début des dernières règles";
 "onboarding.manual_mode" = "Mode manuel sélectionné";
 "onboarding.skip_auth" = "Ignorer pour l'instant";
+
+// Wrist temperature calibration
+"home.temp_calibrating" = "Calibration";
+"home.temp_days" = "j";
+"home.temp_calibration_tip" = "L'écart de température du poignet nécessite 7 nuits consécutives de données de sommeil avec l'Apple Watch. Portez votre montre chaque nuit — l'écart s'affichera automatiquement une fois la calibration terminée.";
+"general.ok" = "OK";

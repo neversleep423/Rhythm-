@@ -273,3 +273,9 @@
 "onboarding.last_period" = "前回の生理開始日";
 "onboarding.manual_mode" = "手動モードを選択";
 "onboarding.skip_auth" = "後で設定する";
+
+// Wrist temperature calibration
+"home.temp_calibrating" = "キャリブ中";
+"home.temp_days" = "日";
+"home.temp_calibration_tip" = "手首体温の偏差を計算するには、Apple Watchを装着した状態で7日間の睡眠データが必要です。毎晩着けたまま就寝してください。キャリブレーション完了後、自動的に表示されます。";
+"general.ok" = "OK";

@@ -329,3 +329,9 @@
 "onboarding.last_period" = "上次经期开始日";
 "onboarding.manual_mode" = "已选择手动模式";
 "onboarding.skip_auth" = "暂时跳过";
+
+// Wrist temperature calibration
+"home.temp_calibrating" = "校准中";
+"home.temp_days" = "天";
+"home.temp_calibration_tip" = "腕部体温偏差需要连续 7 天的睡眠腕温数据才能计算。请每晚佩戴 Apple Watch 入睡，校准完成后将自动显示偏差数值。";
+"general.ok" = "好的";

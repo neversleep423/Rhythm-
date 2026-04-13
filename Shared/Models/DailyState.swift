@@ -69,6 +69,7 @@ struct DailyState: Identifiable {
     var phase: CyclePhase
     var hrv: Double
     var tempDelta: Double
+    var wristTempDaysAvailable: Int = 0  // 近 7 天有效腕温天数，< 7 则显示校准中
     var restingHR: Double
     var sleepScore: Double
     var energyLevel: Double
@@ -181,8 +182,9 @@ final class CycleStore: ObservableObject {
 
         // Update today with real data
         today.hrv        = healthKit.latestHRV > 0 ? healthKit.latestHRV : today.hrv
-        today.tempDelta  = healthKit.latestTempDelta
-        today.restingHR  = healthKit.latestRestingHR > 0 ? healthKit.latestRestingHR : today.restingHR
+        today.tempDelta              = healthKit.latestTempDelta
+        today.wristTempDaysAvailable = healthKit.wristTempDaysAvailable
+        today.restingHR              = healthKit.latestRestingHR > 0 ? healthKit.latestRestingHR : today.restingHR
         today.sleepScore = healthKit.latestSleepScore > 0 ? healthKit.latestSleepScore : today.sleepScore
         today.energyLevel = computeEnergy()
 
@@ -252,16 +254,17 @@ final class CycleStore: ObservableObject {
         )
 
         watchManager.sendDailySnapshot(
-            cycleDay:     today.cycleDay,
-            phase:        today.phase.rawValue,
-            hrv:          today.hrv,
-            hrvBaseline:  healthKit.hrvBaseline,
-            energyScore:  Int(today.energyLevel),
-            tempDelta:    today.tempDelta,
-            restingHR:    today.restingHR,
-            sleepScore:   today.sleepScore,
-            watchSummary: rec.watchSummary,
-            isPro:        userProfile.isPro
+            cycleDay:      today.cycleDay,
+            phase:         today.phase.rawValue,
+            hrv:           today.hrv,
+            hrvBaseline:   healthKit.hrvBaseline,
+            energyScore:   Int(today.energyLevel),
+            tempDelta:     today.tempDelta,
+            wristTempDays: today.wristTempDaysAvailable,
+            restingHR:     today.restingHR,
+            sleepScore:    today.sleepScore,
+            watchSummary:  rec.watchSummary,
+            isPro:         userProfile.isPro
         )
     }
 
